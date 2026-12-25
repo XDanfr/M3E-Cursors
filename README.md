@@ -1,8 +1,23 @@
-# M3E Cursors
+<p align="center">
+  <img src="docs/readme/banner.svg" width="800" alt="M3E Cursors: Expressive cursor themes for desktop" />
+</p>
 
-Material 3 Expressive cursor themes in ten colours, for **macOS** (via
-[MaCursor](https://github.com/writronic/MaCursor)), **Windows** and **Linux** (KDE Plasma, GNOME
-and other desktops that use Xcursor themes).
+<div align="center">
+
+[![Sponsor M3E Cursors](https://emblem.xdan.cc/s/github/sponsors/XDanfr?palette=purple&logo=github&label=Sponsor&font=outfit&theme=light&color=%236750A4&textColor=%23FFFFFF&labelColor=%23D0BCFF&labelTextColor=%2321005D)](https://github.com/sponsors/XDanfr)
+[![M3E Cursors Discord](https://emblem.xdan.cc/s/discord/1525645205720662117?palette=purple&logo=discord&label=Discord&font=outfit&theme=dark&color=%23D0BCFF&textColor=%2321005D&labelColor=%233B2870&labelTextColor=%23EADDFF)](https://discord.gg/fuxMAVBccK)
+[![M3E Cursors Downloads](https://emblem.xdan.cc/s/github/downloads/XDanfr/M3E-Cursors/total?palette=purple&logo=github&label=Downloads&font=outfit&theme=light&color=%233B2870&textColor=%23FFFFFF&labelColor=%23EADDFF&labelTextColor=%2321005D)](https://github.com/XDanfr/M3E-Cursors/releases/latest)
+<br>
+<a href="https://xdan.cc"><img src="docs/readme/badges/website.svg" alt="XDan website" /></a>
+<a href="https://instagram.com/axis.eco"><img src="docs/readme/badges/instagram.svg" alt="Instagram: axis.eco" /></a>
+
+</div>
+
+<p align="center">
+  Material 3 Expressive cursor themes in ten colours, for <strong>macOS</strong> (via
+  <a href="https://github.com/writronic/MaCursor">MaCursor</a>), <strong>Windows</strong> and <strong>Linux</strong> (KDE Plasma, GNOME
+  and other desktops that use Xcursor themes).
+</p>
 
 ![Gallery](previews/cursor-gallery.png)
 
@@ -10,7 +25,7 @@ Every cursor shares one shape vocabulary: **expressive shapes, honest silhouette
 that points or clicks keeps a shape you recognise at a glance. The rest (badges, centres, the
 zoom lens and motion) uses Material 3 Expressive's shape language.
 
-- **Shapes:** soft rounded corners and pills for the cursors themselves. Badges and centres use
+<img src="docs/readme/icons/b-layout.svg" width="24" height="24" align="absmiddle" alt="" /> **Shapes:** soft rounded corners and pills for the cursors themselves. Badges and centres use
   the official [Material Shape library](https://github.com/matraic/m3e/tree/main/packages/web/src/shape),
   one shape per meaning:
   - help: 7-sided cookie
@@ -21,9 +36,11 @@ zoom lens and motion) uses Material 3 Expressive's shape language.
   - person: flower
   - move, cell and crosshair centres: 4-sided cookie
   - zoom lens: 12-sided cookie
-- **Colours:** one M3 tonal palette per variant. Badges and centres use the palette's tertiary
+
+<img src="docs/readme/icons/b-palette.svg" width="24" height="24" align="absmiddle" alt="" /> **Colours:** one M3 tonal palette per variant. Badges and centres use the palette's tertiary
   accent (the primary hue + 60°, as in M3's tonal-spot scheme), M3E's colour for emphasis.
-- **Edges:** a white rim and a thin dark hairline, so each cursor stays visible on light, dark and
+
+<img src="docs/readme/icons/b-themes.svg" width="24" height="24" align="absmiddle" alt="" /> **Edges:** a white rim and a thin dark hairline, so each cursor stays visible on light, dark and
   busy backgrounds.
 
 The busy cursor is the official M3E **contained loading indicator**, rendered from
@@ -34,7 +51,7 @@ The busy cursor is the official M3E **contained loading indicator**, rendered fr
 | ![Loading](previews/animation-preview/wait-light.gif) | ![Upload](previews/animation-preview/upload-light.gif) |
 | Wait: official contained loading indicator, 4.666 s loop at 60 fps (GIF shown at 20 fps) | Copy / upload drop: the sunny badge morphs into a soft burst as the plus folds into an upload arrow |
 
-## Download
+## <img src="docs/readme/icons/h-start.svg" width="36" height="36" align="absmiddle" alt="" /> Download
 
 Get the build for your platform from the
 [latest release](https://github.com/XDanfr/M3E-Cursors/releases/latest):
@@ -45,7 +62,7 @@ Get the build for your platform from the
 | Windows 10 / 11 | `M3E-Cursors-Windows.zip` | One folder per colour with `.cur` / `.ani` files and `install.inf` |
 | Linux (KDE, GNOME, …) | `M3E-Cursors-Linux.tar.gz` | Every colour as an Xcursor and Hyprcursor theme. Single-colour archives (`M3E-<Colour>.tar.gz`, e.g. `M3E-LightBlue.tar.gz`) are attached too, ready for the KDE Store / Pling |
 
-## Colour variants
+## <img src="docs/readme/icons/h-features.svg" width="36" height="36" align="absmiddle" alt="" /> Colour variants
 
 ![Variants](previews/variants.png)
 
@@ -97,7 +114,7 @@ The script prints the roles and warns when a badge and glyph, or the body and it
 
 Nothing is committed for you.
 
-## Install
+## <img src="docs/readme/icons/h-new.svg" width="36" height="36" align="absmiddle" alt="" /> Install
 
 ### macOS (MaCursor)
 
@@ -288,7 +305,7 @@ build/       generated frames (not part of the distribution)
 every render, so you can open them in any vector editor. Edits you make there are for
 exploration; to keep a change, move it back into `cursors.mjs`.
 
-## Build
+## <img src="docs/readme/icons/h-tech.svg" width="36" height="36" align="absmiddle" alt="" /> Build
 
 You need Node 20+, Google Chrome (used headless through Playwright) and Python 3. Python is only
 used by the validator, to read the plist.
@@ -313,7 +330,7 @@ npm run build      # render → macOS, Windows, Linux → validate → previews,
 | `npm run previews` | Writes the gallery and animation GIFs. |
 | `node tools/sheet.mjs out.png [frame] [names…]` | Inspection sheet at true 1× and 2× pixels over four backgrounds, with hotspots marked. |
 
-## Credits
+## <img src="docs/readme/icons/h-sponsors.svg" width="36" height="36" align="absmiddle" alt="" /> Credits
 
 - **[MaCursor](https://github.com/writronic/MaCursor)** by writronic: the macOS cursor manager these
   themes are built for. Its theme writer and loader source defined the `.cursor` format used here.
