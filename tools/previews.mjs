@@ -6,16 +6,14 @@
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import gifenc from 'gifenc';
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { VARIANTS } from '../design/geometry.mjs';
-import { fileURLToPath } from 'node:url';
+import { ROOT, loadManifest, readFrame, launchBrowser } from './lib/shared.mjs';
 
 const { GIFEncoder, quantize, applyPalette } = gifenc;
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = JSON.parse(readFileSync(join(ROOT, 'build/manifest.json')));
-const frame = (name, px, i, variant = 'purple') =>
-  readFileSync(join(ROOT, 'build/frames', variant, name, String(px), `${String(i).padStart(2, '0')}.png`));
+const manifest = loadManifest();
+const frame = (name, px, i, variant = 'purple') => readFrame(variant, name, px, i);
 const OUT = join(ROOT, 'previews');
 rmSync(join(OUT, 'animation-preview'), { recursive: true, force: true });
 mkdirSync(join(OUT, 'animation-preview'), { recursive: true });
@@ -47,7 +45,7 @@ const gallery = (bg, fg, sub) => `<svg xmlns="http://www.w3.org/2000/svg" width=
 <text x="${W - PAD}" y="${PAD + 12}" class="l" text-anchor="end">● animated · shown at 2× scale</text>${body}</svg>\n`;
 writeFileSync(join(OUT, 'cursor-gallery.svg'), gallery(...themes[0]));
 writeFileSync(join(OUT, 'cursor-gallery-dark.svg'), gallery(...themes[1]));
-const b = await chromium.launch({ channel: 'chrome' });
+const b = await launchBrowser(chromium);
 const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 for (const n of ['cursor-gallery', 'cursor-gallery-dark']) {
   await p.goto('file://' + join(OUT, `${n}.svg`));

@@ -1,11 +1,13 @@
 {
   "name": "m3e-cursors",
-  "version": "1.2.0",
-  "description": "Material 3 Expressive cursor themes for macOS (MaCursor), Windows and Linux (KDE, GNOME)",
+  "version": "1.4.0",
+  "description": "Material 3 Expressive cursor themes for macOS (MaCursor), Windows and Linux (KDE, GNOME, Hyprcursor)",
   "author": "XDan",
   "scripts": {
     "palettes": "node tools/palettes.mjs",
     "new-colour": "node tools/new-colour.mjs",
+    "seed": "node tools/seed.mjs",
+    "playground": "node tools/playground.mjs",
     "render": "node tools/render.mjs",
     "package": "node tools/package.mjs",
     "windows": "node tools/windows.mjs",
@@ -13,7 +15,8 @@
     "linux": "node tools/linux.mjs",
     "validate": "node tools/validate.mjs",
     "previews": "node tools/previews.mjs",
-    "build": "npm run render && npm run package && npm run windows && npm run hyprcursor && npm run linux && npm run validate && npm run previews",
+    "test": "node --test test/*.test.mjs",
+    "build": "npm run palettes && npm run playground && npm run render && npm run package && npm run windows && npm run hyprcursor && npm run linux && npm run validate && npm run previews",
     "gallery": "node tools/package.mjs --gallery && node tools/gallery-shot.mjs"
   },
   "license": "MIT",

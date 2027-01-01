@@ -6,13 +6,12 @@
 // (MACCursorDefinitions.cursorMap).
 import { chromium } from 'playwright';
 import { readFileSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { VARIANTS } from '../design/geometry.mjs';
+import { ROOT, loadManifest, loadPackageJson, launchBrowser, filterVariants } from './lib/shared.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = JSON.parse(readFileSync(join(ROOT, 'build/manifest.json')));
-const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json')));
+const manifest = loadManifest();
+const pkg = loadPackageJson();
 const NAMES = {
   'coregraphics.Arrow': 'Arrow', 'coregraphics.IBeam': 'IBeam', 'coregraphics.IBeamXOR': 'IBeamXOR',
   'coregraphics.Alias': 'Alias', 'coregraphics.Copy': 'Copy', 'coregraphics.Move': 'Move',
@@ -57,9 +56,9 @@ const page = (v) => `<!doctype html><html><head><style>
 const only = process.argv.slice(2);
 const out = join(ROOT, 'dist/gallery/screenshots');
 mkdirSync(out, { recursive: true });
-const b = await chromium.launch({ channel: 'chrome' });
+const b = await launchBrowser(chromium);
 const p = await b.newPage({ viewport: { width: 1299, height: 420 }, deviceScaleFactor: 2 });
-for (const v of VARIANTS.filter((v) => !only.length || only.includes(v.id))) {
+for (const v of filterVariants(VARIANTS, only)) {
   await p.setContent(page(v));
   const file = join(out, `M3ECursor${v.slug}.png`);
   await p.screenshot({ path: file });

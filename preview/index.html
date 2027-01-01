@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>M3E-Cursors — Live Interactive Playground</title>
+  <meta name="description" content="Test Material 3 Expressive cursor themes live in your browser across 20 tonal palettes, custom hex seeds, interactive mouse zones, frame-by-frame motion scrubber, and platform install guides." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-reduced-motion="false" data-show-hotspots="false">
+  <div class="page-shell">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-brand">
+        <div class="hero-emblem cur-pointer" id="heroEmblem" title="Active M3E cursor"></div>
+        <div>
+          <h1>M3E-Cursors Playground</h1>
+          <p class="hero-sub">Move your mouse anywhere below to test real Material 3 Expressive cursors with exact hotspots.</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <span class="stat-pill primary tabular" id="statPalettes">20 palettes</span>
+        <span class="stat-pill accent tabular" id="statCursors">41 cursors</span>
+        <span class="stat-pill tabular" id="statScale">32 px · 1×</span>
+      </div>
+    </header>
+
+    <!-- Sticky Expressive Control Dock -->
+    <nav class="control-dock" aria-label="Playground controls">
+      <div class="control-group">
+        <span class="control-label">Scale</span>
+        <div class="segmented" role="group" aria-label="Cursor scale" id="scaleControls">
+          <button type="button" data-scale="24" aria-pressed="false" class="tabular">24px</button>
+          <button type="button" data-scale="32" aria-pressed="true" class="tabular">32px</button>
+          <button type="button" data-scale="48" aria-pressed="false" class="tabular">48px</button>
+          <button type="button" data-scale="64" aria-pressed="false" class="tabular">64px</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Surface</span>
+        <div class="segmented" role="group" aria-label="Color theme" id="themeControls">
+          <button type="button" data-theme="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Badge</span>
+        <div class="segmented" role="group" aria-label="Badge tone" id="badgeControls">
+          <button type="button" data-badge="tertiary" aria-pressed="true">Tertiary</button>
+          <button type="button" data-badge="primary" aria-pressed="false">Primary</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Rim</span>
+        <div class="segmented" role="group" aria-label="High-contrast rim" id="hcRimControls">
+          <button type="button" data-hc-rim="false" aria-pressed="true">Standard</button>
+          <button type="button" data-hc-rim="true" aria-pressed="false">High-Contrast</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Motion</span>
+        <div class="segmented" role="group" aria-label="Motion preference" id="motionControls">
+          <button type="button" data-motion="expressive" aria-pressed="true">Expressive</button>
+          <button type="button" data-motion="reduced" aria-pressed="false">Reduced</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <button type="button" class="m3-btn outlined small" id="hotspotToggle" aria-pressed="false">Hotspots: Off</button>
+      </div>
+    </nav>
+
+    <!-- Palette Switcher + Custom Hex Seed Studio -->
+    <section class="section-card" aria-labelledby="paletteHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="paletteHeading">Tonal Palettes &amp; Custom Hex Seed</h2>
+        <p class="section-desc">Switch between all 20 built-in M3E &amp; Axis Expressive palettes or derive a contrast-guaranteed cursor theme from any hex seed.</p>
+      </div>
+
+      <div class="palette-layout">
+        <div class="palette-groups" id="paletteGroups"></div>
+
+        <aside class="seed-studio" aria-label="Custom Hex Seed Studio">
+          <div class="zone-head">
+            <h3 style="margin:0;font-family:var(--font-brand);font-size:1rem;">Custom Hex Seed &amp; Export</h3>
+            <span class="role-tag mono" id="activeVariantTag">tempo</span>
+          </div>
+
+          <div class="seed-row">
+            <input type="color" id="seedColorPicker" class="color-well" value="#5B4BDB" aria-label="Pick seed colour" />
+            <input type="text" id="seedHexInput" class="hex-input" value="#5B4BDB" maxlength="7" aria-label="Hex seed value" spellcheck="false" />
+            <button type="button" class="m3-btn tonal small" id="randomSeedBtn">Surprise</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Custom seed style" id="seedStyleControls" style="width:100%;justify-content:space-between;">
+            <button type="button" data-style="standard" aria-pressed="true">Std</button>
+            <button type="button" data-style="vibrant" aria-pressed="false">Vibrant</button>
+            <button type="button" data-style="light" aria-pressed="false">Light</button>
+            <button type="button" data-style="pale" aria-pressed="false">Pale</button>
+            <button type="button" data-style="high-contrast-dark" aria-pressed="false">HC</button>
+          </div>
+
+          <!-- Live WCAG Contrast Badges -->
+          <div class="contrast-grid" id="contrastGrid" aria-live="polite"></div>
+
+          <!-- Live CSS / CLI Export Switcher -->
+          <div class="export-panel">
+            <div class="export-head">
+              <span class="control-label">Export Preview</span>
+              <div class="segmented compact" role="group" aria-label="Export snippet scope" id="cssScopeControls">
+                <button type="button" data-scope="active" aria-pressed="true">Active Cursor</button>
+                <button type="button" data-scope="theme" aria-pressed="false">Full Web Theme</button>
+              </div>
+            </div>
+            <div class="cli-box" id="cliCommand" title="CLI command to build this cursor pack"></div>
+            <div class="export-actions">
+              <button type="button" class="m3-btn filled small" id="copyCssSnippetBtn">Copy CSS Cursor Snippet</button>
+              <button type="button" class="m3-btn tonal small" id="copyCliBtn">Copy CLI Build Command</button>
+              <button type="button" class="m3-btn outlined small" id="downloadCssBtn">Download .css</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live Interactive Mouse Test Arena -->
+    <section class="section-card" aria-labelledby="arenaHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="arenaHeading">Live Interactive Test Arena</h2>
+        <p class="section-desc">Hover, type, drag, and resize across each zone — your live OS mouse cursor switches with exact pixel-aligned hotspots.</p>
+      </div>
+
+      <div class="arena-grid">
+        <!-- Zone 1: Pointer & Hover -->
+        <div class="zone-card zone-span-4">
+          <div class="zone-head">
+            <h3>Pointer &amp; Hover</h3>
+            <span class="role-tag">pointer · help · menu</span>
+          </div>
+          <div class="pointer-playground">
+            <button type="button" class="m3-btn filled cur-pointer" id="demoActionBtn">Primary Action</button>
+            <button type="button" class="m3-btn tonal cur-pointer">Tonal Button</button>
+            <button type="button" class="m3-btn tertiary cur-pointer">Accent Chip</button>
+            <div class="hover-tile cur-help" tabindex="0">Help Tooltip (?)</div>
+            <div class="hover-tile cur-context-menu" tabindex="0">Context Menu ☰</div>
+            <div class="hover-tile cur-zoom-in" tabindex="0">Zoom In</div>
+            <div class="hover-tile cur-zoom-out" tabindex="0">Zoom Out</div>
+          </div>
+        </div>
+
+        <!-- Zone 2: Text Selection & Pen -->
+        <div class="zone-card zone-span-4">
+          <div class="zone-head">
+            <h3>Text &amp; Handwriting</h3>
+            <span class="role-tag">text · vertical · pen</span>
+          </div>
+          <div class="text-zones">
+            <textarea class="text-pad" aria-label="Editable text cursor test area">Select or edit text here to feel the cupped M3E I-beam cursor. Notice how the white rim + dark hairline stay legible over any selection highlight.</textarea>
+            <div class="vertical-text-box" title="Vertical text cursor">縦書き・Vertical</div>
+          </div>
+          <div class="pen-strip">
+            <span>Handwriting / stylus region</span>
+            <span class="mono">pen.svg</span>
+          </div>
+        </div>
+
+        <!-- Zone 3: Drag, Move & Drop -->
+        <div class="zone-card zone-span-4">
+          <div class="zone-head">
+            <h3>Drag, Move &amp; Drop</h3>
+            <span class="role-tag">grab · grabbing · drop</span>
+          </div>
+          <div class="drag-stage" id="dragStage">
+            <div class="draggable-chip" id="draggableChip">Drag me around</div>
+          </div>
+          <div class="drop-row">
+            <div class="drop-target cur-move" title="Move cursor">Move</div>
+            <div class="drop-target cur-upload" data-anim-hover="upload" title="Animated copy/upload cursor">Copy +</div>
+            <div class="drop-target cur-alias" title="Alias / link cursor">Alias ↗</div>
+            <div class="drop-target cur-not-allowed forbidden" title="Unavailable cursor">Blocked</div>
+          </div>
+        </div>
+
+        <!-- Zone 4: Interactive Resize & Split Sandbox -->
+        <div class="zone-card zone-span-6">
+          <div class="zone-head">
+            <h3>Interactive Resize &amp; Split Handles</h3>
+            <span class="role-tag">8 edges · col/row split</span>
+          </div>
+          <div class="resize-arena">
+            <div class="resize-stage">
+              <div class="resizable-box" id="resizableBox">
+                <strong>Drag Any Edge / Corner</strong>
+                <span class="mono" id="boxDims">196 × 112 px</span>
+                <div class="rh rh-n" data-dir="n" title="Resize North"></div>
+                <div class="rh rh-s" data-dir="s" title="Resize South"></div>
+                <div class="rh rh-e" data-dir="e" title="Resize East"></div>
+                <div class="rh rh-w" data-dir="w" title="Resize West"></div>
+                <div class="rh rh-nw" data-dir="nw" title="Resize North-West"></div>
+                <div class="rh rh-se" data-dir="se" title="Resize South-East"></div>
+                <div class="rh rh-ne" data-dir="ne" title="Resize North-East"></div>
+                <div class="rh rh-sw" data-dir="sw" title="Resize South-West"></div>
+              </div>
+            </div>
+
+            <div class="split-pane" id="splitPane">
+              <div class="split-cell cur-cell">
+                <strong>Cell Select</strong>
+                <span class="mono">cell</span>
+                <div class="split-row-bar" title="Row resize handle"></div>
+              </div>
+              <div class="split-divider" id="splitDivider" title="Drag to resize columns"></div>
+              <div class="split-cell cur-crosshair">
+                <strong>Crosshair</strong>
+                <span class="mono" id="splitReadout">50% / 50%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone 5: Animated Wait, Progress & Upload Stage + Frame-by-Frame Scrubber -->
+        <div class="zone-card zone-span-6">
+          <div class="zone-head">
+            <h3>M3E Animated Motion Cursors</h3>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="role-tag tabular" id="animTelemetry">60 fps · 4.666s</span>
+              <button type="button" class="m3-btn tonal small" id="animPlayBtn" aria-pressed="true">Pause</button>
+            </div>
+          </div>
+          <div class="anim-cards">
+            <div class="anim-tile cur-wait" data-anim-hover="wait" data-scrub-select="wait" tabindex="0" aria-selected="true">
+              <div class="anim-stage" id="stage-wait"></div>
+              <strong style="font-size:0.84rem;">Wait (Busy)</strong>
+              <span class="anim-meta tabular">7 shapes · 4.666s</span>
+            </div>
+            <div class="anim-tile cur-progress" data-anim-hover="progress" data-scrub-select="progress" tabindex="0" aria-selected="false">
+              <div class="anim-stage" id="stage-progress"></div>
+              <strong style="font-size:0.84rem;">Progress</strong>
+              <span class="anim-meta tabular">Arrow + indicator</span>
+            </div>
+            <div class="anim-tile cur-upload" data-anim-hover="upload" data-scrub-select="upload" tabindex="0" aria-selected="false">
+              <div class="anim-stage" id="stage-upload"></div>
+              <strong style="font-size:0.84rem;">Upload / Copy</strong>
+              <span class="anim-meta tabular">Spring morph · 2.4s</span>
+            </div>
+          </div>
+
+          <!-- Frame-by-Frame Scrubber -->
+          <div class="scrubber-panel" aria-label="Animated cursor frame-by-frame scrubber">
+            <div class="scrubber-top">
+              <div class="segmented compact" role="group" aria-label="Scrubber target cursor" id="scrubberTargetControls">
+                <button type="button" data-scrub-target="wait" aria-pressed="true">Busy</button>
+                <button type="button" data-scrub-target="progress" aria-pressed="false">Progress</button>
+                <button type="button" data-scrub-target="upload" aria-pressed="false">Upload</button>
+              </div>
+              <div class="scrubber-transport">
+                <button type="button" class="m3-btn outlined small icon-step" id="scrubPrevBtn" aria-label="Previous frame" title="Previous frame">◀</button>
+                <button type="button" class="m3-btn outlined small icon-step" id="scrubNextBtn" aria-label="Next frame" title="Next frame">▶</button>
+                <div class="segmented compact" role="group" aria-label="Playback speed" id="animSpeedControls">
+                  <button type="button" data-speed="0.5" aria-pressed="false" class="tabular">0.5×</button>
+                  <button type="button" data-speed="1" aria-pressed="true" class="tabular">1×</button>
+                  <button type="button" data-speed="2" aria-pressed="false" class="tabular">2×</button>
+                </div>
+              </div>
+            </div>
+            <div class="scrubber-slider-row">
+              <input type="range" id="animScrubber" class="scrubber-range" min="0" max="27" value="0" step="1" aria-label="Scrub animation frame" />
+            </div>
+            <div class="scrubber-readout">
+              <span class="mono" id="scrubFrameLabel">Frame 01 / 28 · 0.00s / 4.67s</span>
+              <span class="role-tag mono" id="scrubMorphLabel">soft-burst → 9-sided-cookie · 0°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone 6: Light / Mid / Dark / Busy Wallpaper Contrast Checker -->
+        <div class="zone-card zone-span-12">
+          <div class="zone-head">
+            <div>
+              <h3>Wallpaper Contrast Checker</h3>
+              <p class="section-desc">Sweep your mouse across all four strips to verify white rim &amp; dark hairline separation.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Wallpaper test cursor" id="wallpaperCursorControls">
+              <button type="button" data-wp-cursor="arrow" aria-pressed="true">Arrow</button>
+              <button type="button" data-wp-cursor="pointer" aria-pressed="false">Pointer</button>
+              <button type="button" data-wp-cursor="text" aria-pressed="false">Text</button>
+              <button type="button" data-wp-cursor="help" aria-pressed="false">Help</button>
+              <button type="button" data-wp-cursor="wait" aria-pressed="false">Wait</button>
+              <button type="button" data-wp-cursor="not-allowed" aria-pressed="false">Blocked</button>
+              <button type="button" data-wp-cursor="move" aria-pressed="false">Move</button>
+            </div>
+          </div>
+          <div class="wallpaper-grid" id="wallpaperGrid">
+            <div class="wallpaper-strip wp-light"><span class="wallpaper-tag">Pure White · #FFFFFF</span><div class="wallpaper-preview-box"></div></div>
+            <div class="wallpaper-strip wp-mid"><span class="wallpaper-tag">Mid Grey · #808080</span><div class="wallpaper-preview-box"></div></div>
+            <div class="wallpaper-strip wp-dark"><span class="wallpaper-tag">Deep Ink · #121216</span><div class="wallpaper-preview-box"></div></div>
+            <div class="wallpaper-strip wp-busy"><span class="wallpaper-tag">Busy Gradient + Grid</span><div class="wallpaper-preview-box"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Install Guide Segmented Drawer -->
+    <section class="section-card install-card" id="installGuideSection" aria-labelledby="installHeading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="installHeading">Platform Install Guide</h2>
+          <p class="section-desc">Ready-to-copy install commands automatically synced to <strong id="installActiveThemeLabel">M3E-Tempo</strong> at <strong id="installActiveScaleLabel">32px</strong>.</p>
+        </div>
+        <button type="button" class="m3-btn tonal small" id="installDrawerToggle" aria-expanded="true" aria-controls="installDrawerBody">Hide Guide</button>
+      </div>
+
+      <div class="install-drawer-body" id="installDrawerBody">
+        <div class="segmented install-tabs" role="tablist" aria-label="Operating system install guides" id="installTabs">
+          <button type="button" role="tab" id="tab-macos" aria-selected="true" aria-controls="panel-macos" data-platform="macos">macOS (MaCursor)</button>
+          <button type="button" role="tab" id="tab-windows" aria-selected="false" aria-controls="panel-windows" data-platform="windows" tabindex="-1">Windows (.inf)</button>
+          <button type="button" role="tab" id="tab-linux" aria-selected="false" aria-controls="panel-linux" data-platform="linux" tabindex="-1">Linux (KDE / GNOME)</button>
+          <button type="button" role="tab" id="tab-hyprland" aria-selected="false" aria-controls="panel-hyprland" data-platform="hyprland" tabindex="-1">Hyprland (Hyprcursor)</button>
+        </div>
+
+        <div class="install-panels" id="installPanels">
+          <div role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" class="install-panel"></div>
+          <div role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" class="install-panel" hidden></div>
+          <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" class="install-panel" hidden></div>
+          <div role="tabpanel" id="panel-hyprland" aria-labelledby="tab-hyprland" class="install-panel" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 41-Cursor Matrix & Live Inspector -->
+    <section class="section-card" aria-labelledby="matrixHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="matrixHeading">All 41 Cursors — Hover to Test, Click to Inspect</h2>
+        <p class="section-desc">Every cursor renders live as your mouse pointer on hover at the active scale.</p>
+      </div>
+
+      <!-- Inline Inspector -->
+      <div class="inspector" id="cursorInspector" aria-live="polite">
+        <div class="inspector-stage" id="inspectorStage"></div>
+        <div class="inspector-details">
+          <h3 id="inspectorTitle">Default arrow</h3>
+          <p class="section-desc" id="inspectorDesc"></p>
+          <div class="inspector-meta" id="inspectorMeta"></div>
+        </div>
+        <div class="inspector-actions">
+          <button type="button" class="m3-btn filled small" id="downloadSvgBtn">Download SVG</button>
+          <button type="button" class="m3-btn tonal small" id="copyCssBtn">Copy CSS Cursor Snippet</button>
+        </div>
+      </div>
+
+      <div class="matrix-toolbar">
+        <div class="segmented" role="group" aria-label="Filter cursor group" id="groupFilterControls"></div>
+        <input type="search" id="cursorSearch" class="search-input" placeholder="Filter cursors or roles…" aria-label="Search cursors" />
+      </div>
+
+      <div class="cursor-grid" id="cursorGrid"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="playground-data.js"></script>
+  <script src="color-math.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

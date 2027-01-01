@@ -8,5 +8,15 @@
   { "id": "pink", "name": "Pink", "seed": "#984061" },
   { "id": "graphite", "name": "Graphite", "seed": "#6750A4", "chroma": 6 },
   { "id": "lightblue", "name": "Light Blue", "seed": "#0288D1", "style": "light" },
-  { "id": "paleblue", "name": "Pale Blue", "seed": "#0288D1", "style": "pale" }
+  { "id": "paleblue", "name": "Pale Blue", "seed": "#0288D1", "style": "pale" },
+  { "id": "tempo", "name": "Tempo", "seed": "#5B4BDB", "group": "Axis Expressive" },
+  { "id": "aperture", "name": "Aperture", "seed": "#00668B", "group": "Axis Expressive" },
+  { "id": "hearth", "name": "Hearth", "seed": "#B84318", "group": "Axis Expressive" },
+  { "id": "fontify", "name": "Fontify", "seed": "#9A25AE", "group": "Axis Expressive" },
+  { "id": "mint", "name": "Mint", "seed": "#006D44", "group": "Axis Expressive" },
+  { "id": "citrine", "name": "Citrine", "seed": "#6E5D00", "group": "Axis Expressive" },
+  { "id": "lavender", "name": "Lavender", "seed": "#7E57C2", "style": "light", "group": "Light & Pale" },
+  { "id": "blossom", "name": "Blossom", "seed": "#C2185B", "style": "light", "group": "Light & Pale" },
+  { "id": "ink", "name": "Ink", "seed": "#141218", "style": "high-contrast-dark", "group": "High Contrast" },
+  { "id": "chalk", "name": "Chalk", "seed": "#F7F7FA", "style": "high-contrast-light", "group": "High Contrast" }
 ]

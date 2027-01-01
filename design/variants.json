@@ -152,5 +152,173 @@
       "rim": "#003353",
       "hairline": "#FFFFFF"
     }
+  },
+  {
+    "id": "tempo",
+    "name": "Tempo",
+    "slug": "Tempo",
+    "seed": "#5B4BDB",
+    "group": "Axis Expressive",
+    "colors": {
+      "primary": "#5746D6",
+      "primary30": "#3E28BE",
+      "primaryContainer": "#E4DFFF",
+      "onPrimaryContainer": "#150066",
+      "hairline": "#150066",
+      "tertiaryContainer": "#FFD8E8",
+      "onTertiaryContainer": "#2F1122"
+    }
+  },
+  {
+    "id": "aperture",
+    "name": "Aperture",
+    "slug": "Aperture",
+    "seed": "#00668B",
+    "group": "Axis Expressive",
+    "colors": {
+      "primary": "#00668A",
+      "primary30": "#004C69",
+      "primaryContainer": "#C4E7FF",
+      "onPrimaryContainer": "#001E2C",
+      "hairline": "#001E2C",
+      "tertiaryContainer": "#E6DEFF",
+      "onTertiaryContainer": "#1D1736"
+    }
+  },
+  {
+    "id": "hearth",
+    "name": "Hearth",
+    "slug": "Hearth",
+    "seed": "#B84318",
+    "group": "Axis Expressive",
+    "colors": {
+      "primary": "#A9380C",
+      "primary30": "#842500",
+      "primaryContainer": "#FFDBD0",
+      "onPrimaryContainer": "#390B00",
+      "hairline": "#390B00",
+      "tertiaryContainer": "#F4E2A7",
+      "onTertiaryContainer": "#221B00"
+    }
+  },
+  {
+    "id": "fontify",
+    "name": "Fontify",
+    "slug": "Fontify",
+    "seed": "#9A25AE",
+    "group": "Axis Expressive",
+    "colors": {
+      "primary": "#9A25AE",
+      "primary30": "#7B008F",
+      "primaryContainer": "#FFD6FE",
+      "onPrimaryContainer": "#35003F",
+      "hairline": "#35003F",
+      "tertiaryContainer": "#FFDAD4",
+      "onTertiaryContainer": "#33110C"
+    }
+  },
+  {
+    "id": "mint",
+    "name": "Mint",
+    "slug": "Mint",
+    "seed": "#006D44",
+    "group": "Axis Expressive",
+    "colors": {
+      "primary": "#006D44",
+      "primary30": "#005232",
+      "primaryContainer": "#9CF5C1",
+      "onPrimaryContainer": "#002111",
+      "hairline": "#002111",
+      "tertiaryContainer": "#BFE9F9",
+      "onTertiaryContainer": "#001F27"
+    }
+  },
+  {
+    "id": "citrine",
+    "name": "Citrine",
+    "slug": "Citrine",
+    "seed": "#6E5D00",
+    "group": "Axis Expressive",
+    "colors": {
+      "primary": "#6E5D00",
+      "primary30": "#534600",
+      "primaryContainer": "#FAE27F",
+      "onPrimaryContainer": "#221B00",
+      "hairline": "#221B00",
+      "tertiaryContainer": "#C5ECCE",
+      "onTertiaryContainer": "#00210F"
+    }
+  },
+  {
+    "id": "lavender",
+    "name": "Lavender",
+    "slug": "Lavender",
+    "seed": "#7E57C2",
+    "group": "Light & Pale",
+    "scheme": "light",
+    "colors": {
+      "primary": "#D4BBFF",
+      "primary30": "#A37CEA",
+      "primaryContainer": "#572E99",
+      "onPrimaryContainer": "#EBDCFF",
+      "tertiaryContainer": "#643B45",
+      "onTertiaryContainer": "#FFD9E0",
+      "rim": "#260058",
+      "hairline": "#FFFFFF"
+    }
+  },
+  {
+    "id": "blossom",
+    "name": "Blossom",
+    "slug": "Blossom",
+    "seed": "#C2185B",
+    "group": "Light & Pale",
+    "scheme": "light",
+    "colors": {
+      "primary": "#FFB1C2",
+      "primary30": "#FE4D86",
+      "primaryContainer": "#8F003F",
+      "onPrimaryContainer": "#FFD9DF",
+      "tertiaryContainer": "#60401D",
+      "onTertiaryContainer": "#FFDCBD",
+      "rim": "#3F0018",
+      "hairline": "#FFFFFF"
+    }
+  },
+  {
+    "id": "ink",
+    "name": "Ink",
+    "slug": "Ink",
+    "seed": "#141218 (high-contrast dark)",
+    "group": "High Contrast",
+    "scheme": "high-contrast-dark",
+    "colors": {
+      "primary": "#19171D",
+      "primary30": "#000000",
+      "primaryContainer": "#FEF7FF",
+      "onPrimaryContainer": "#000000",
+      "tertiaryContainer": "#FBE2E7",
+      "onTertiaryContainer": "#000000",
+      "rim": "#FFFFFF",
+      "hairline": "#000000"
+    }
+  },
+  {
+    "id": "chalk",
+    "name": "Chalk",
+    "slug": "Chalk",
+    "seed": "#F7F7FA (high-contrast light)",
+    "group": "High Contrast",
+    "scheme": "light",
+    "colors": {
+      "primary": "#FFFFFF",
+      "primary30": "#D1D1D4",
+      "primaryContainer": "#16181A",
+      "onPrimaryContainer": "#FFFFFF",
+      "tertiaryContainer": "#252328",
+      "onTertiaryContainer": "#FFFFFF",
+      "rim": "#000000",
+      "hairline": "#FFFFFF"
+    }
   }
 ]

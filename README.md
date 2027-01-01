@@ -14,9 +14,10 @@
 </div>
 
 <p align="center">
-  Material 3 Expressive cursor themes in ten colours, for <strong>macOS</strong> (via
-  <a href="https://github.com/writronic/MaCursor">MaCursor</a>), <strong>Windows</strong> and <strong>Linux</strong> (KDE Plasma, GNOME
-  and other desktops that use Xcursor themes).
+  Material 3 Expressive cursor themes in twenty tonal palettes (plus a custom hex seed generator
+  and live interactive browser playground), for <strong>macOS</strong> (via
+  <a href="https://github.com/writronic/MaCursor">MaCursor</a>), <strong>Windows</strong> and <strong>Linux</strong> (KDE Plasma, GNOME,
+  Hyprland and other desktops that use Xcursor / Hyprcursor themes).
 </p>
 
 ![Gallery](previews/cursor-gallery.png)
@@ -79,6 +80,16 @@ Get the build for your platform from the
 | Graphite | `#605D64` | `#E6E0E9` | `#F9DBE2` | `#27171C` |
 | Light Blue | `#96CCFF` | `#004A75` | `#4F4061` | `#EEDBFF` |
 | Pale Blue | `#CEE5FF` | `#00639A` | `#68587A` | `#F9EDFF` |
+| Tempo | `#5746D6` | `#E4DFFF` | `#FFD8E8` | `#2F1122` |
+| Aperture | `#00668A` | `#C4E7FF` | `#E6DEFF` | `#1D1736` |
+| Hearth | `#A9380C` | `#FFDBD0` | `#F4E2A7` | `#221B00` |
+| Fontify | `#9A25AE` | `#FFD6FE` | `#FFDAD4` | `#33110C` |
+| Mint | `#006D44` | `#9CF5C1` | `#BFE9F9` | `#001F27` |
+| Citrine | `#6E5D00` | `#FAE27F` | `#C5ECCE` | `#00210F` |
+| Lavender | `#D4BBFF` | `#572E99` | `#643B45` | `#FFD9E0` |
+| Blossom | `#FFB1C2` | `#8F003F` | `#60401D` | `#FFDCBD` |
+| Ink | `#19171D` | `#FEF7FF` | `#FBE2E7` | `#000000` |
+| Chalk | `#FFFFFF` | `#16181A` | `#252328` | `#FFFFFF` |
 <!-- colours:end -->
 
 Each variant takes tones 40, 30, 90 and 10 from the M3 tonal palette of its seed colour, using
@@ -91,9 +102,21 @@ edge, with a dark rim inside and a white hairline outside, so they stay visible 
 loading indicator flips with them: a dark container with a light morphing shape, the component's
 own dark-theme look.
 
-### Adding a colour
+### Adding a colour or generating a Custom Seed pack
 
-`npm run new-colour` adds a colour from a single seed, or from three colours you pick yourself:
+`npm run seed` generates a complete standalone M3E tonal cursor pack (41 SVGs, animation frames,
+`cursors.css`, `palette.json`, `manifest.json`) from **any** hex seed colour, with guaranteed crisp
+WCAG rim/outline contrast on both light and dark wallpapers:
+
+```bash
+npm run seed -- --seed "#FF5722"                                  # standalone SVG + CSS pack
+npm run seed -- --name "Sunset" --seed "#FF5722" --style vibrant  # vibrant M3E chroma boost
+npm run seed -- --name "Ice" --seed "#38BDF8" --style light       # light cursor with dark rim
+npm run seed -- --name "MyTheme" --seed "#7C3AED" --add --build   # add to repo & build all platforms
+```
+
+`npm run new-colour` also supports `--seed` / `--name` / `--style` alongside the original
+`Name=#hex` shorthand:
 
 ```bash
 npm run new-colour -- "Mint=#3EB489"                    # roles from the seed's M3 tonal palette
@@ -324,6 +347,9 @@ npm run build      # render → macOS, Windows, Linux → validate → previews,
 | `npm run linux` | Writes `dist/linux/M3E-<Colour>/` Xcursor themes with all alias symlinks, and a `.tar.gz` of each. |
 | `npm run validate` | Parses the Windows and Linux files back, and checks frame counts and sizes, alpha and clipping, hotspot placement, role coverage, and the plist rules MaCursor applies to its own themes. |
 | `npm run new-colour -- "Name=#hex"` | Adds a colour: see [Adding a colour](#adding-a-colour). |
+| `npm run seed -- --seed "#HEX"` | Generates a standalone custom-seed M3E cursor pack (SVGs, CSS, contrast report) from any hex colour; pass `--add --build` to build all desktop platforms. |
+| `npm run playground` | Regenerates `preview/playground-data.js` for the standalone live interactive playground (`preview/index.html`). |
+| `npm test` | Runs the automated `node:test` validation suite (hotspots, DPI scaling, palette contrast, role mappings, SVG parsing, loading easing, binary encoders, playground). |
 | `npm run palettes` | Regenerates `design/variants.json` and the README colour table from `design/palettes.json`. |
 | `M3E_VARIANT=blue npm run render` | Renders a single variant. `package` takes variant ids as arguments: `node tools/package.mjs blue`. |
 | `npm run gallery` | Builds the MaCursor gallery editions (`dist/gallery/M3ECursor<Colour>.cursor`: busy cursors at 30 fps, 32 / 64 px, ~5 MB each) and their gallery screenshots. |

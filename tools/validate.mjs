@@ -1,29 +1,30 @@
 // Validates rendered assets and every packaged theme.
 //   node tools/validate.mjs [variant ...]
-// Checks: frame counts, dimensions, alpha channel and transparent margins, hotspot placement,
-// role coverage against MaCursor's slot list, and the same plist rules MaCursor's
-// CursorThemeWriter.validateThemePlist applies to its own output. Windows .cur / .ani files and
-// Linux Xcursor files and Hyprcursor .hlc archives are parsed back: structure, sizes, hotspots,
-// aliases, frame counts and loop length.
+//   node tools/validate.mjs --macos-dir <dir> [variant ...]
 import { PNG } from 'pngjs';
 import { pixelSizesFor, windowsSizesFor, linuxSizes, VARIANTS as ALL_VARIANTS } from '../design/geometry.mjs';
 import { WINDOWS, LINUX } from '../design/platforms.mjs';
 import { readFileSync, existsSync, lstatSync, readlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { inflateRawSync } from 'node:zlib';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { ROOT, loadManifest, framePath, filterVariants } from './lib/shared.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = JSON.parse(readFileSync(join(ROOT, 'build/manifest.json')));
-// node tools/validate.mjs [variant ...]: limit the checks to some colours (default: all).
-const only = process.argv.slice(2);
-const VARIANTS = ALL_VARIANTS.filter((v) => !only.length || only.includes(v.id));
+const manifest = loadManifest();
+const rawArgs = process.argv.slice(2);
+let macosDir = join(ROOT, 'dist/macos');
+const only = [];
+for (let i = 0; i < rawArgs.length; i++) {
+  const a = rawArgs[i];
+  if (a === '--macos-dir' && rawArgs[i + 1]) macosDir = rawArgs[++i];
+  else if (a.startsWith('--macos-dir=')) macosDir = a.slice(12);
+  else if (!a.startsWith('--')) only.push(a);
+}
+
+const VARIANTS = filterVariants(ALL_VARIANTS, only);
 const errors = [], warnings = [];
 const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
 
-// Every identifier MaCursor names in MACCursorDefinitions.cursorMap, with the roles this theme
-// deliberately leaves to macOS (documented in README "Supported roles").
 const KNOWN = ['Arrow', 'IBeam', 'IBeamXOR', 'Alias', 'Copy', 'Move', 'ArrowCtx', 'Wait', 'Empty', 'ArrowS', 'IBeamS']
   .map((s) => 'com.apple.coregraphics.' + s)
   .concat([...Array(44).keys()].filter((n) => n !== 6).map((n) => 'com.apple.cursor.' + n));
@@ -33,8 +34,6 @@ const INTENTIONALLY_UNSET = new Set(['com.apple.coregraphics.Empty', 'com.apple.
 // ---- assets ----
 const seen = new Map(), clipped = new Set();
 for (const c of manifest) {
-  // MaCursor imports longer strips as-is and plays them in its preview; its engine resamples
-  // anything over 24 frames to 24 when the theme is applied (MACCursorActions.prepareImages).
   if (c.frames < 1 || c.frames > 300) err(`${c.name}: ${c.frames} frames`);
   if (c.frames > 24) warn(`${c.name}: ${c.frames} frames - MaCursor resamples to 24 when applying`);
   const [hx, hy] = c.hotspot;
@@ -45,7 +44,7 @@ for (const c of manifest) {
     if (!KNOWN.includes(r)) err(`${c.name}: ${r} is not a MaCursor slot`);
   }
   for (const v of VARIANTS) for (const px of pixelSizesFor(c.frames)) for (let i = 0; i < c.frames; i++) {
-    const file = join(ROOT, 'build/frames', v.id, c.name, String(px), `${String(i).padStart(2, '0')}.png`);
+    const file = framePath(v.id, c.name, px, i);
     if (!existsSync(file)) { err(`${v.id}/${c.name}: missing ${px}px frame ${i}`); continue; }
     const png = PNG.sync.read(readFileSync(file));
     if (png.width !== px || png.height !== px) err(`${v.id}/${c.name}: ${px}px frame ${i} is ${png.width}x${png.height}`);
@@ -57,7 +56,7 @@ for (const c of manifest) {
     if (!opaque) err(`${v.id}/${c.name}: ${px}px frame ${i} is empty`);
     if (opaque === px * px) err(`${v.id}/${c.name}: ${px}px frame ${i} has no transparency`);
     if (edge && !clipped.has(`${v.id}/${c.name}@${px}`)) { clipped.add(`${v.id}/${c.name}@${px}`); warn(`${v.id}/${c.name}: ${px}px artwork touches the canvas edge (frame ${i}) - possible clipping`); }
-    if (px === pixelSizesFor(c.frames).at(-1)) { // hotspot must sit on (or within 1 pt of) visible artwork
+    if (px === pixelSizesFor(c.frames).at(-1)) {
       const k = px / 32;
       let near = false;
       for (let dy = -k; dy <= k && !near; dy++) for (let dx = -k; dx <= k && !near; dx++) {
@@ -73,13 +72,12 @@ if (missing.length) err(`roles with no cursor: ${missing.join(', ')}`);
 
 // ---- packaged themes ----
 for (const name of VARIANTS.flatMap((v) => [`M3E-${v.slug}`, `M3E-${v.slug}-ReducedMotion`])) {
-  const file = join(ROOT, 'dist/macos', `${name}.cursor`);
-  if (!existsSync(file)) { err(`dist/macos/${name}.cursor not built`); continue; }
+  const file = join(macosDir, `${name}.cursor`);
+  if (!existsSync(file)) { err(`${file} not built`); continue; }
   execFileSync('plutil', ['-lint', '-s', file]);
-  // Parse with Apple's plist rules via Python's plistlib (plutil's JSON output can't carry <data>).
   const d = JSON.parse(execFileSync('python3', ['-I', '-c',
-    'import plistlib,json,sys,base64;print(json.dumps(plistlib.load(open(sys.argv[1],"rb")),' +
-    'default=lambda b: base64.b64encode(b).decode()))', file], { maxBuffer: 1 << 30 }));
+    'import plistlib,json,sys,base64;print(json.dumps(plistlib.load(open(sys.argv[1],"rb")),'
+    + 'default=lambda b: base64.b64encode(b).decode()))', file], { maxBuffer: 1 << 30 }));
   for (const k of ['ThemeName', 'Creator', 'Identifier', 'UUID']) if (typeof d[k] !== 'string') err(`${name}: ${k} missing`);
   if (typeof d.ThemeVersion !== 'number') err(`${name}: ThemeVersion missing`);
   if (typeof d.HiDPI !== 'boolean') err(`${name}: HiDPI missing`);
@@ -113,7 +111,7 @@ function readCur(buf, where, sizes) {
   }
   if (got.join() !== sizes.join()) err(`${where}: sizes ${got} != ${sizes}`);
 }
-function riff(buf, at, end, out = []) { // flat list of [id, data] incl. LIST children
+function riff(buf, at, end, out = []) {
   while (at + 8 <= end) {
     const id = buf.toString('ascii', at, at + 4), len = buf.readUInt32LE(at + 4), data = buf.subarray(at + 8, at + 8 + len);
     out.push([id, data]);
@@ -173,7 +171,7 @@ for (const v of VARIANTS) {
   }
 }
 
-// ---- Hyprcursor (rules from libhyprcursor: meta.cpp, hyprcursor.cpp) ----
+// ---- Hyprcursor ----
 function unzipAll(buf) {
   let e = buf.length - 22; while (e > 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
   const n = buf.readUInt16LE(e + 10), files = {};

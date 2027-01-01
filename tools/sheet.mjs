@@ -3,11 +3,10 @@
 //   [M3E_VARIANT=blue] node tools/sheet.mjs out.png [frame] [name ...]
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { cursors } from '../design/cursors.mjs';
+import { ROOT, launchBrowser } from './lib/shared.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [out, frameArg = '0', ...names] = process.argv.slice(2);
 const list = cursors.filter((c) => !names.length || names.includes(c.name));
 const img = (c, px) => {
@@ -24,7 +23,7 @@ const html = `<style>body{margin:0;font:12px system-ui}td{padding:6px;vertical-a
 .l{width:70px}.h{position:relative;display:inline-block}
 .h i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ff0040;outline:1px solid #fff}</style>
 <table cellspacing=0>${rows}</table>`;
-const b = await chromium.launch({ channel: 'chrome' });
+const b = await launchBrowser(chromium);
 const p = await b.newPage({ viewport: { width: 1500, height: 200 } });
 await p.setContent(html);
 await p.screenshot({ path: out, fullPage: true });
